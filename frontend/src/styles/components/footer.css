@@ -39,13 +39,13 @@
 .footer__slogan {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: rgb(185 228 246 / 75%);
+  color: var(--color-sky-75);
 }
 
 .footer__copyright {
   font-size: 13px;
   text-align: center;
-  color: rgb(244 244 244 / 55%);
+  color: var(--color-white-55);
 }
 
 .footer__links {
@@ -56,7 +56,7 @@
 
 .footer__link {
   font-size: 14px;
-  color: rgb(244 244 244 / 75%);
+  color: var(--color-white-75);
   text-decoration: none;
   transition: color 0.15s;
 }

@@ -55,7 +55,7 @@
 }
 
 .faq-item {
-  background-color: #ffffff;
+  background-color: var(--color-pure-white);
   border: 1.5px solid var(--color-sky);
   border-radius: 12px;
   overflow: hidden; /* necessario para a animacao de altura */
@@ -112,7 +112,7 @@
   padding: 0 20px 18px;
   font-size: 15px;
   line-height: 24px;
-  color: rgb(39 47 106 / 78%);
+  color: var(--color-navy-78);
 }
 
 /* ==========================================================================
