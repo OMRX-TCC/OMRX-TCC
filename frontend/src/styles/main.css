@@ -4,7 +4,9 @@
      - tokens.css:            variaveis de design (cores, tipografia, espacos, raios)
      - base.css:              fontes, reset e estilos globais
      - components/button.css: botao reutilizavel (.btn)
+     - components/badge.css:  selo de status da verificacao (.badge)
    ========================================================================== */
 @import url("./tokens.css");
 @import url("./base.css");
 @import url("./components/button.css");
+@import url("./components/badge.css");
