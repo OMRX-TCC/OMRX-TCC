@@ -1,0 +1,113 @@
+/* ==========================================================================
+   OMRX - Botao
+   Componente reutilizavel. Depende de tokens.css.
+
+   Uso:
+     <button class="btn btn--primary" type="button">Verificar</button>
+     <a class="btn btn--secondary" href="./login.html">Entrar</a>
+     <button class="btn btn--ghost" type="button">Cancelar</button>
+
+   Variantes (Figma: Button/primary, Button/secondary):
+     .btn--primary    fundo laranja, texto preto - acao principal da tela
+     .btn--secondary  contorno azul-ceu - acao alternativa
+     .btn--ghost      sem fundo e sem borda - acao discreta (ex.: cancelar)
+
+   Modificadores:
+     .btn--block      ocupa 100% da largura (formularios, cards)
+
+   Estados:
+     :hover, :focus-visible, :active
+     :disabled (button) ou aria-disabled="true" (link <a>)
+     aria-busy="true" enquanto carrega (cursor de espera)
+   ========================================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  padding: var(--space-button-y) var(--space-button-x);
+  background-color: transparent;
+  border: var(--border-width-md) solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-normal); /* igual ao Figma: ~49px de altura */
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn:focus-visible {
+  /* azul-ceu para contrastar tambem com o botao laranja */
+  outline: 2px solid var(--color-sky);
+  outline-offset: 2px;
+}
+
+.btn:active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(1px);
+}
+
+/* --------------------------------------------------------------------------
+   Variantes
+   -------------------------------------------------------------------------- */
+.btn--primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn--primary:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-accent-hover);
+}
+
+.btn--secondary {
+  border-color: var(--color-sky);
+  color: var(--color-sky);
+}
+
+.btn--secondary:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-sky-12);
+}
+
+.btn--ghost {
+  color: var(--color-sky);
+}
+
+.btn--ghost:hover:not(:disabled, [aria-disabled="true"]) {
+  background-color: var(--color-sky-12);
+}
+
+/* --------------------------------------------------------------------------
+   Modificadores
+   -------------------------------------------------------------------------- */
+.btn--block {
+  display: flex;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Desabilitado / carregando
+   -------------------------------------------------------------------------- */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* Links nao tem :disabled - bloqueia o clique quando aria-disabled */
+a.btn[aria-disabled="true"] {
+  pointer-events: none;
+}
+
+.btn[aria-busy="true"] {
+  cursor: wait;
+  opacity: 0.7;
+}

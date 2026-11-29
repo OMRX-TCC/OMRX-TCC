@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  VITRINE DO COMPONENTE DE BOTAO (.btn)
+  Pagina de referencia para devs: mostra as variantes e estados do botao.
+  Nao e linkada no site. Abra em /pages/templates/_botoes.html
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OMRX - Botoes</title>
+    <link rel="icon" type="image/png" href="../../assets/images/logo-omrx.png" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <style>
+      .showcase {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2xl);
+        max-width: 720px;
+        margin: 0 auto;
+        padding: var(--space-3xl) var(--page-gutter);
+      }
+
+      .showcase h1 {
+        font-family: var(--font-display);
+        font-size: var(--font-size-4xl);
+        font-weight: var(--font-weight-bold);
+      }
+
+      .showcase h2 {
+        margin-bottom: var(--space-sm);
+        font-family: var(--font-mono);
+        font-size: var(--font-size-md);
+        color: var(--color-text-muted);
+      }
+
+      .showcase__row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-sm);
+      }
+
+      .showcase__card {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-sm);
+        max-width: 360px;
+        padding: var(--space-xl);
+        background-color: var(--color-surface);
+        border: var(--border-width-md) solid var(--color-border);
+        border-radius: var(--radius-card);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="showcase">
+      <h1>Botões</h1>
+
+      <section>
+        <h2>.btn--primary</h2>
+        <div class="showcase__row">
+          <button class="btn btn--primary" type="button">Verificar</button>
+          <a class="btn btn--primary" href="#">Link como botão</a>
+          <button class="btn btn--primary" type="button" disabled>Desabilitado</button>
+          <button class="btn btn--primary" type="button" aria-busy="true" disabled>
+            Carregando...
+          </button>
+        </div>
+      </section>
+
+      <section>
+        <h2>.btn--secondary</h2>
+        <div class="showcase__row">
+          <button class="btn btn--secondary" type="button">Verificar outro</button>
+          <a class="btn btn--secondary" href="#">Entrar</a>
+          <button class="btn btn--secondary" type="button" disabled>Desabilitado</button>
+          <a class="btn btn--secondary" href="#" aria-disabled="true">Link desabilitado</a>
+        </div>
+      </section>
+
+      <section>
+        <h2>.btn--ghost</h2>
+        <div class="showcase__row">
+          <button class="btn btn--ghost" type="button">Cancelar</button>
+          <a class="btn btn--ghost" href="#">Ver todas as perguntas</a>
+          <button class="btn btn--ghost" type="button" disabled>Desabilitado</button>
+        </div>
+      </section>
+
+      <section>
+        <h2>.btn--block (dentro de card / formulário)</h2>
+        <div class="showcase__card">
+          <button class="btn btn--primary btn--block" type="submit">Entrar</button>
+          <button class="btn btn--secondary btn--block" type="button">Criar conta</button>
+          <button class="btn btn--ghost btn--block" type="button">Esqueci minha senha</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

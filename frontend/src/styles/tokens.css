@@ -183,7 +183,7 @@
   --space-badge-x: 12px;
   --space-badge-y: 6px;
   --space-button-x: 24px;
-  --space-button-y: 16px;
+  --space-button-y: 14px; /* altura final ~49px com borda de 1.5px */
 
   /* ------------------------------------------------------------------------
      6. Raios, bordas e sombras
