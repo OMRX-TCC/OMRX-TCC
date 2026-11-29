@@ -51,3 +51,7 @@ export function getEmailFromQueryString(queryString) {
 export function getTokenFromQueryString(queryString) {
   return getQueryParam(queryString, TOKEN_QUERY_PARAM);
 }
+
+export function getLinkFromQueryString(queryString) {
+  return getQueryParam(queryString, LINK_QUERY_PARAM);
+}

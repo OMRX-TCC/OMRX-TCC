@@ -58,7 +58,7 @@ export function isLoggedIn() {
   return true;
 }
 
-function getAuthHeaders() {
+export function getAuthHeaders() {
   return { Authorization: `Bearer ${localStorage.getItem(TOKEN_STORAGE_KEY)}` };
 }
 
