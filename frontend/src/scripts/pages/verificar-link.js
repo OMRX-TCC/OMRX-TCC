@@ -111,13 +111,6 @@ function hideResult() {
   delete resultCard.dataset.state;
 }
 
-function buildDescription(state, result) {
-  const { description: baseText } = VERIFY_RESULT_MESSAGES[state];
-
-  // No Suspeito, comeca pelo motivo informado pela API (ex.: "Possível risco: sinais de phishing.")
-  return state === "unsafe" && result.message ? `${result.message} ${baseText}` : baseText;
-}
-
 function showResult(result, url) {
   const state = result.malicious ? "unsafe" : "safe";
   const badgeConfig = BADGE_BY_STATE[state];
@@ -126,7 +119,7 @@ function showResult(result, url) {
   badgeLabel.textContent = badgeConfig.label;
   checkedUrl.textContent = url;
   headline.textContent = VERIFY_RESULT_MESSAGES[state].headline;
-  description.textContent = buildDescription(state, result);
+  description.textContent = VERIFY_RESULT_MESSAGES[state].description;
 
   domainValue.textContent = formatDomain(result, url);
   certificateValue.textContent = formatCertificate(result.tls);

@@ -24,12 +24,12 @@ export const VERIFY_RESULT_MESSAGES = {
   safe: {
     headline: "Este link é seguro",
     description:
-      "Não encontramos sinais de phishing, malware ou comportamento suspeito neste site. Ainda assim, mantenha cautela ao inserir dados sensíveis.",
+      "Não encontramos nada de perigoso neste site. Mesmo assim, tome cuidado antes de informar senhas, dados do cartão ou documentos pessoais.",
   },
   unsafe: {
     headline: "Este link apresenta sinais de risco",
     description:
-      "Evite abrir o site e não informe dados pessoais ou financeiros.",
+      "Encontramos sinais de que este site pode ser um golpe. Não abra o link e não informe senhas, dados do cartão ou documentos pessoais.",
   },
 };
 
