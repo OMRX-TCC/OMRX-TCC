@@ -1,12 +1,6 @@
 import { ApiError } from "../api/httpClient.js";
 import { UNAUTHORIZED_STATUS } from "../config.js";
-import {
-  formatCertificate,
-  formatDomain,
-  formatDomainAge,
-  formatRiskScore,
-  formatSecurityLevel,
-} from "../formatters/verificationFormatter.js";
+import { formatCertificate, formatDomain, formatDomainAge, formatRiskScore, formatSecurityLevel } from "../formatters/verificationFormatter.js";
 import { LINK_CHECK_MESSAGES, VERIFY_RESULT_MESSAGES } from "../messages.js";
 import { buildCheckLinkUrl, getLinkFromQueryString, PAGES } from "../routes.js";
 import { clearSession, isLoggedIn } from "../services/userService.js";
@@ -15,8 +9,6 @@ import { restoreButton } from "../ui/button.js";
 import { initValidatedForm } from "../ui/validatedForm.js";
 import { linkCheckValidator } from "../validators/linkValidator.js";
 
-/* O back-end consulta o servico a cada ~10s (ate ~60s). Enquanto isso o card
-   mostra o estado "Verificando" com progresso estimado. */
 const PROGRESS_LIMIT = 90;
 const PROGRESS_TIME_CONSTANT_MS = 20000;
 const PROGRESS_TICK_MS = 500;
@@ -183,7 +175,6 @@ function initVerifyPage() {
 
   verifyAgainButton.addEventListener("click", resetForNewCheck);
 
-  // Link vindo da Home (?url=...): ja inicia a verificacao
   const linkFromHome = getLinkFromQueryString(window.location.search);
   if (linkFromHome) {
     urlInput.value = linkFromHome;

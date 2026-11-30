@@ -1,10 +1,5 @@
-/* Converte os dados do POST /verify nos textos do card de resultado
-   (linhas do prototipo: Selo de Autenticacao, Idade do Site,
-   Nivel de Seguranca e Score de Risco). */
-
 const UNKNOWN = "Desconhecida";
 
-/* riskScore (0-100) calculado no back-end */
 const LOW_RISK_LIMIT = 30;
 const HIGH_RISK_LIMIT = 70;
 
@@ -25,7 +20,6 @@ export function formatDomain(result, url) {
   }
 }
 
-/* Certificado SSL: emissor presente e ainda dentro da validade */
 export function formatCertificate(tls) {
   if (!tls?.issuer) return "Não encontrado";
 

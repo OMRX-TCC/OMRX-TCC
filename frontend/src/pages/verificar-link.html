@@ -21,7 +21,7 @@
     <main class="verify">
       <header class="verify__hero">
         <h1 class="verify__title">Verificar um link</h1>
-        <p class="verify__subtitle">Cole a URL que você recebeu e veja o resultado em segundos.</p>
+        <p class="verify__subtitle">Cole o link que você recebeu e veja o resultado em segundos.</p>
       </header>
 
       <form class="url-check" id="verify-form" novalidate>
@@ -43,9 +43,7 @@
         <p class="form-status" role="alert"></p>
       </form>
 
-      <!-- Card de resultado: data-state = checking | safe | unsafe -->
       <section class="result-card" id="verify-result" aria-live="polite" hidden>
-        <!-- Estado: Verificando -->
         <div class="result-card__view" data-view="checking">
           <span class="badge badge--checking">
             <span class="badge__dot" aria-hidden="true"></span>Verificando
@@ -79,7 +77,6 @@
           </ol>
         </div>
 
-        <!-- Estados: Confiavel / Suspeito -->
         <div class="result-card__view" data-view="result">
           <div class="result-card__head">
             <span class="badge" id="verify-badge">
