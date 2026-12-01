@@ -54,7 +54,7 @@
   border-bottom: 2px solid transparent;
   font-size: 15px;
   font-weight: 500;
-  color: rgb(244 244 244 / 80%);
+  color: var(--color-white-80);
   text-decoration: none;
   transition:
     color 0.15s,
@@ -102,7 +102,7 @@
 }
 
 .header__button--secondary:hover {
-  background: rgb(185 228 246 / 12%);
+  background: var(--color-sky-12);
 }
 
 .header__button--primary {
@@ -111,7 +111,7 @@
 }
 
 .header__button--primary:hover {
-  background: #f56f53;
+  background: var(--color-orange-hover);
 }
 
 /* Avatar + hamburguer ficam no mesmo grupo a direita */
@@ -137,7 +137,7 @@
 }
 
 .header__avatar:hover {
-  background: #232b6e;
+  background: var(--color-navy-hover);
 }
 
 .header__menu-toggle {
@@ -201,7 +201,7 @@
     padding: 8px var(--page-gutter) 24px;
     background: var(--color-header-bg);
     border-bottom: 1px solid var(--color-header-border);
-    box-shadow: 0 12px 24px rgb(0 0 0 / 25%);
+    box-shadow: var(--shadow-dropdown);
   }
 
   .header[data-open] .header__menu {

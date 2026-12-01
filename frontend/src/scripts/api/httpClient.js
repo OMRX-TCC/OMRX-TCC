@@ -52,8 +52,8 @@ function sendJson(method, path, requestBody, headers = {}) {
   });
 }
 
-export function postJson(path, requestBody) {
-  return sendJson("POST", path, requestBody);
+export function postJson(path, requestBody, headers = {}) {
+  return sendJson("POST", path, requestBody, headers);
 }
 
 export function putJson(path, requestBody, headers = {}) {

@@ -1,0 +1,76 @@
+/* ==========================================================================
+   OMRX - StatusBadge
+   Selo que comunica o resultado da verificacao de um link.
+   Depende de tokens.css (variaveis --status-*).
+
+   Estados (Figma: StatusBadge):
+     .badge--safe      Confiavel   - preenchido azul-ceu, texto navy
+     .badge--unsafe    Suspeito    - preenchido laranja, texto preto
+     .badge--checking  Verificando - vazado, contorno e texto azul-ceu,
+                                     bolinha pulsando (loading)
+   ========================================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-badge-y) var(--space-badge-x);
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-normal);
+  letter-spacing: var(--letter-spacing-badge);
+  text-transform: uppercase;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge__dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: var(--radius-circle);
+  background-color: currentColor;
+}
+
+/* --------------------------------------------------------------------------
+   Estados
+   -------------------------------------------------------------------------- */
+.badge--safe {
+  background-color: var(--status-trusted-badge-bg);
+  color: var(--status-trusted-badge-text);
+}
+
+.badge--unsafe {
+  background-color: var(--status-suspicious-badge-bg);
+  color: var(--status-suspicious-badge-text);
+}
+
+.badge--checking {
+  background-color: var(--status-checking-badge-bg);
+  color: var(--status-checking-badge-text);
+  /* contorno por sombra interna: mantem a mesma altura dos outros estados */
+  box-shadow: inset 0 0 0 var(--border-width-md) var(--status-checking-badge-border);
+}
+
+.badge--checking .badge__dot {
+  animation: badge-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes badge-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge--checking .badge__dot {
+    animation: none;
+  }
+}

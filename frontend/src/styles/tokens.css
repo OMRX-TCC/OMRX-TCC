@@ -1,0 +1,212 @@
+/* ==========================================================================
+
+
+   Use SEMPRE estes tokens em vez de valores soltos nos CSS.
+
+   Organizacao:
+     1. Paleta base;
+     2. Cores semanticas;
+     3. Estados de verificacao (Confiavel / Suspeito / Verificando);
+     4. Tipografia;
+     5. Espacamentos;
+     6. Raios, bordas e sombras;
+     7. Layout.
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. Paleta base
+     ------------------------------------------------------------------------ */
+  --color-navy: #272f6a; /* fundo das paginas */
+  --color-navy-dark: #1a2050; /* cards, inputs, avatar */
+  --color-navy-hover: #232b6e; /* hover de superficies escuras */
+  --color-indigo: #3a4490; /* bordas, divisores, trilho de progresso */
+  --color-sky: #b9e4f6; /* destaque da marca / estado confiavel */
+  --color-white: #f4f4f4; /* texto principal */
+  --color-orange: #ee5a3c; /* acao principal / estado suspeito */
+  --color-orange-hover: #f56f53;
+  --color-black: #000000;
+  --color-pure-white: #ffffff;
+  --color-error: #ff8a73; /* mensagens de erro de formulario */
+  --color-danger: #e5384f; /* acoes destrutivas (excluir conta) */
+
+  /* Transparencias */
+  --color-black-20: rgba(0, 0, 0, 0.2);
+  --color-black-25: rgba(0, 0, 0, 0.25);
+
+  --color-white-85: rgba(244, 244, 244, 0.85);
+  --color-white-80: rgba(244, 244, 244, 0.8);
+  --color-white-78: rgba(244, 244, 244, 0.78);
+  --color-white-75: rgba(244, 244, 244, 0.75);
+  --color-white-70: rgba(244, 244, 244, 0.7);
+  --color-white-60: rgba(244, 244, 244, 0.6);
+  --color-white-55: rgba(244, 244, 244, 0.55);
+
+  --color-sky-85: rgba(185, 228, 246, 0.85);
+  --color-sky-80: rgba(185, 228, 246, 0.8);
+  --color-sky-75: rgba(185, 228, 246, 0.75);
+  --color-sky-70: rgba(185, 228, 246, 0.7);
+  --color-sky-60: rgba(185, 228, 246, 0.6);
+  --color-sky-55: rgba(185, 228, 246, 0.55);
+  --color-sky-45: rgba(185, 228, 246, 0.45);
+  --color-sky-35: rgba(185, 228, 246, 0.35);
+  --color-sky-15: rgba(185, 228, 246, 0.15);
+  --color-sky-12: rgba(185, 228, 246, 0.12);
+  --color-sky-6: rgba(185, 228, 246, 0.06);
+
+  --color-navy-80: rgba(39, 47, 106, 0.8);
+  --color-navy-78: rgba(39, 47, 106, 0.78);
+  --color-navy-75: rgba(39, 47, 106, 0.75);
+
+  --color-orange-15: rgba(238, 90, 60, 0.15);
+
+  --color-danger-12: rgba(229, 56, 79, 0.12);
+  --color-danger-45: rgba(229, 56, 79, 0.45);
+  --color-danger-60: rgba(229, 56, 79, 0.6);
+
+  /* ------------------------------------------------------------------------
+     2. Cores semanticas
+     ------------------------------------------------------------------------ */
+  --color-bg: var(--color-navy);
+  --color-surface: var(--color-navy-dark);
+  --color-surface-hover: var(--color-navy-hover);
+  --color-border: var(--color-indigo);
+  --color-divider: var(--color-indigo);
+
+  --color-text: var(--color-white);
+  --color-text-secondary: var(--color-white-78); /* paragrafos de apoio */
+  --color-text-muted: var(--color-white-70); /* rotulos (ex.: "Idade do site") */
+  --color-text-subtle: var(--color-white-55); /* copyright, textos menores */
+  --color-text-brand: var(--color-sky); /* logo, links de destaque, URLs */
+
+  --color-accent: var(--color-orange); /* botao primario */
+  --color-accent-hover: var(--color-orange-hover);
+  --color-on-accent: var(--color-black); /* texto sobre o botao primario */
+
+  /* Sucesso / alerta. No prototipo o "sucesso" e o azul-ceu da marca
+     (nao ha verde) e o alerta e o laranja. Para acoes destrutivas use
+     --color-danger (vermelho). */
+  --color-success: var(--color-sky);
+  --color-alert: var(--color-orange);
+
+  --color-focus-ring: var(--color-orange);
+
+  --color-header-bg: var(--color-navy);
+  --color-header-border: var(--color-sky-15);
+  --color-footer-bg: var(--color-black);
+
+  /* ------------------------------------------------------------------------
+     3. Estados de verificacao de link
+     Cada estado define: cor principal, fundo/texto do badge, borda do card.
+     ------------------------------------------------------------------------ */
+
+  /* Confiavel - badge preenchido azul-ceu, card com borda neutra */
+  --status-trusted: var(--color-sky);
+  --status-trusted-badge-bg: var(--color-sky);
+  --status-trusted-badge-text: var(--color-navy);
+  --status-trusted-badge-border: var(--color-sky);
+  --status-trusted-card-border: var(--color-indigo);
+  --status-trusted-card-border-width: 1.5px;
+
+  /* Suspeito - badge preenchido laranja, card com borda laranja de 2px */
+  --status-suspicious: var(--color-orange);
+  --status-suspicious-badge-bg: var(--color-orange);
+  --status-suspicious-badge-text: var(--color-black);
+  --status-suspicious-badge-border: var(--color-orange);
+  --status-suspicious-card-border: var(--color-orange);
+  --status-suspicious-card-border-width: 2px;
+
+  /* Verificando - neutro: badge vazado, card com borda neutra e barra de progresso */
+  --status-checking: var(--color-sky);
+  --status-checking-badge-bg: transparent;
+  --status-checking-badge-text: var(--color-sky);
+  --status-checking-badge-border: var(--color-sky);
+  --status-checking-card-border: var(--color-indigo);
+  --status-checking-card-border-width: 1.5px;
+  --status-checking-progress-track: var(--color-indigo);
+  --status-checking-progress-fill: var(--color-sky);
+
+  /* ------------------------------------------------------------------------
+     4. Tipografia
+     ------------------------------------------------------------------------ */
+  --font-brand: "Bungee", sans-serif; /* logo "OMRX" */
+  --font-display: "Chakra Petch", sans-serif; /* titulos */
+  --font-body: "Inter", sans-serif; /* textos e botoes */
+  --font-mono: "JetBrains Mono", monospace; /* URLs, badges, dados */
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Tamanhos usados no prototipo */
+  --font-size-2xs: 11px;
+  --font-size-xs: 12px; /* badges de status, slogan do rodape */
+  --font-size-sm: 13px; /* copyright */
+  --font-size-md: 14px; /* links do rodape, valores do resultado */
+  --font-size-base: 15px; /* navegacao, botoes, rotulos, input de URL */
+  --font-size-lg: 16px; /* paragrafos de cards */
+  --font-size-xl: 18px; /* subtitulo de pagina */
+  --font-size-2xl: 22px; /* logo no header */
+  --font-size-3xl: 24px; /* titulo do ResultCard */
+  --font-size-4xl: 32px; /* titulo do card de resultado */
+  --font-size-5xl: 54px; /* titulo de pagina (desktop) */
+
+  --line-height-none: 1;
+  --line-height-normal: normal;
+  --line-height-body: 25px; /* paragrafo 16px */
+  --line-height-lead: 28px; /* subtitulo 18px */
+  --line-height-title: 38px; /* titulo 32px */
+  --line-height-display: 60px; /* titulo 54px */
+
+  --letter-spacing-badge: 0.96px;
+
+  /* ------------------------------------------------------------------------
+     5. Espacamentos
+     ------------------------------------------------------------------------ */
+  --space-3xs: 4px;
+  --space-2xs: 6px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 20px;
+  --space-xl: 24px;
+  --space-2xl: 32px;
+  --space-3xl: 48px;
+  --space-4xl: 72px; /* padding vertical do hero */
+  --space-5xl: 96px; /* margem lateral desktop / respiro de secao */
+
+  /* Espacamentos de componentes recorrentes */
+  --space-card-x: 36px;
+  --space-card-y: 32px;
+  --space-card-gap: 18px;
+  --space-badge-x: 12px;
+  --space-badge-y: 6px;
+  --space-button-x: 24px;
+  --space-button-y: 14px; /* altura final ~49px com borda de 1.5px */
+
+  /* ------------------------------------------------------------------------
+     6. Raios, bordas e sombras
+     ------------------------------------------------------------------------ */
+  --radius-xs: 4px; /* barra de progresso */
+  --radius-md: 10px; /* botoes */
+  --radius-input: 14px; /* barra de URL */
+  --radius-card: 18px; /* cards de resultado */
+  --radius-lg: 20px;
+  --radius-pill: 999px; /* badges de status */
+  --radius-circle: 50%; /* avatar */
+
+  --border-width-thin: 1px;
+  --border-width-md: 1.5px;
+  --border-width-thick: 2px;
+
+  --shadow-dropdown: 0 12px 24px var(--color-black-25);
+
+  /* ------------------------------------------------------------------------
+     7. Layout
+     ------------------------------------------------------------------------ */
+  /* Espacamento lateral fluido: 96px em 1440px, 20px no mobile */
+  --page-gutter: clamp(20px, 6.67vw, 96px);
+  --content-max-width: 1248px;
+  --header-height: 80px;
+}

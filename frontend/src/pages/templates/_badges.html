@@ -1,0 +1,59 @@
+<!doctype html>
+<!--
+  VITRINE DO COMPONENTE STATUSBADGE (.badge)
+  Pagina de referencia para devs: mostra os 3 estados do selo de verificacao.
+  Nao e linkada no site. Abra em /pages/templates/_badges.html
+-->
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OMRX - Selo de Status</title>
+    <link rel="icon" type="image/png" href="../../assets/images/logo-omrx.png" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/showcase.css" />
+  </head>
+  <body>
+    <main class="showcase">
+      <h1>Selo de Status</h1>
+
+      <section>
+        <h2>.badge--safe / .badge--unsafe / .badge--checking</h2>
+        <div class="showcase__row showcase__row--loose">
+          <span class="badge badge--safe">
+            <span class="badge__dot" aria-hidden="true"></span>Confiável
+          </span>
+          <span class="badge badge--unsafe">
+            <span class="badge__dot" aria-hidden="true"></span>Suspeito
+          </span>
+          <span class="badge badge--checking" role="status">
+            <span class="badge__dot" aria-hidden="true"></span>Verificando
+          </span>
+        </div>
+      </section>
+
+      <section>
+        <h2>Dentro do card de resultado</h2>
+        <div class="showcase__row showcase__row--loose">
+          <div class="showcase__card showcase__card--inline">
+            <span class="badge badge--safe">
+              <span class="badge__dot" aria-hidden="true"></span>Confiável
+            </span>
+            https://loja-oficial-exemplo.com.br
+          </div>
+          <div class="showcase__card showcase__card--inline">
+            <span class="badge badge--unsafe">
+              <span class="badge__dot" aria-hidden="true"></span>Suspeito
+            </span>
+            https://promo-frete-gratis-hoje.info/resgate
+          </div>
+          <div class="showcase__card showcase__card--inline">
+            <span class="badge badge--checking" role="status">
+              <span class="badge__dot" aria-hidden="true"></span>Verificando
+            </span>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

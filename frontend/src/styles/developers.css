@@ -69,7 +69,7 @@
   flex-direction: column;
   gap: 8px;
   padding: 24px;
-  background-color: #ffffff;
+  background-color: var(--color-pure-white);
   border: 1.5px solid var(--color-sky);
   border-radius: 16px;
 }
@@ -93,7 +93,7 @@
 .principle-card__text {
   font-size: 14px;
   line-height: 21px;
-  color: rgb(39 47 106 / 78%);
+  color: var(--color-navy-78);
 }
 
 /* ==========================================================================

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verificar um link | OMRX</title>
+
+    <link rel="icon" type="image/png" href="/assets/images/logo-omrx.png" />
+    <link rel="stylesheet" href="/styles/main.css" />
+    <link rel="stylesheet" href="/styles/components/header.css" />
+    <link rel="stylesheet" href="/styles/components/footer.css" />
+    <link rel="stylesheet" href="/styles/components.css" />
+    <link rel="stylesheet" href="/styles/verify.css" />
+    <script type="module" src="/scripts/components/omrx-header.js"></script>
+    <script type="module" src="/scripts/components/omrx-footer.js"></script>
+    <script type="module" src="/scripts/pages/verificar-link.js"></script>
+  </head>
+  <body>
+    <omrx-header></omrx-header>
+
+    <main class="verify">
+      <header class="verify__hero">
+        <h1 class="verify__title">Verificar um link</h1>
+        <p class="verify__subtitle">Cole o link que você recebeu e veja o resultado em segundos.</p>
+      </header>
+
+      <form class="url-check" id="verify-form" novalidate>
+        <div class="url-check__bar">
+          <label class="visually-hidden" for="verify-url">Link para verificar</label>
+          <input
+            class="url-check__input"
+            id="verify-url"
+            name="url"
+            type="url"
+            placeholder="Cole o link aqui"
+            autocomplete="off"
+            spellcheck="false"
+            aria-describedby="verify-url-error"
+          />
+          <button class="btn btn--primary url-check__button" type="submit">Verificar</button>
+        </div>
+        <p class="form-field__error" id="verify-url-error" aria-live="polite"></p>
+        <p class="form-status" role="alert"></p>
+      </form>
+
+      <section class="result-card" id="verify-result" aria-live="polite" hidden>
+        <div class="result-card__view" data-view="checking">
+          <span class="badge badge--checking">
+            <span class="badge__dot" aria-hidden="true"></span>Verificando
+          </span>
+          <h2 class="result-card__title">Analisando o link…</h2>
+          <p class="result-card__text">
+            Estamos consultando bases de ameaças conhecidas para checar a reputação deste link.
+            Isso pode levar alguns segundos.
+          </p>
+          <div
+            class="result-progress"
+            id="verify-progress"
+            role="progressbar"
+            aria-label="Progresso da verificação"
+            aria-valuemin="0"
+            aria-valuemax="100"
+            aria-valuenow="0"
+          >
+            <span class="result-progress__fill"></span>
+          </div>
+          <ol class="result-steps" id="verify-steps">
+            <li class="result-steps__item" data-step-state="pending">
+              <span class="result-steps__mark" aria-hidden="true"></span>Conectando ao serviço de verificação
+            </li>
+            <li class="result-steps__item" data-step-state="pending">
+              <span class="result-steps__mark" aria-hidden="true"></span>Analisando a reputação do domínio
+            </li>
+            <li class="result-steps__item" data-step-state="pending">
+              <span class="result-steps__mark" aria-hidden="true"></span>Buscando sinais de phishing e malware
+            </li>
+          </ol>
+        </div>
+
+        <div class="result-card__view" data-view="result">
+          <div class="result-card__head">
+            <span class="badge" id="verify-badge">
+              <span class="badge__dot" aria-hidden="true"></span><span id="verify-badge-label"></span>
+            </span>
+            <p class="result-card__url" id="verify-checked-url"></p>
+          </div>
+
+          <h2 class="result-card__title result-card__title--with-icon">
+            <svg class="result-card__icon result-card__icon--safe" width="28" height="28" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m7.5 12.5 3 3 6-6.5" />
+            </svg>
+            <svg class="result-card__icon result-card__icon--unsafe" width="28" height="28" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m15 9-6 6M9 9l6 6" />
+            </svg>
+            <span id="verify-headline"></span>
+          </h2>
+          <p class="result-card__text" id="verify-description"></p>
+
+          <dl class="result-details">
+            <div class="result-details__row">
+              <dt class="result-details__label">Site verificado</dt>
+              <dd class="result-details__value" id="verify-domain"></dd>
+            </div>
+            <div class="result-details__row">
+              <dt class="result-details__label">Selo de Autenticação</dt>
+              <dd class="result-details__value" id="verify-certificate"></dd>
+            </div>
+            <div class="result-details__row">
+              <dt class="result-details__label">Idade do Site</dt>
+              <dd class="result-details__value" id="verify-domain-age"></dd>
+            </div>
+            <div class="result-details__row">
+              <dt class="result-details__label">Nível de Segurança</dt>
+              <dd class="result-details__value" id="verify-security-level"></dd>
+            </div>
+            <div class="result-details__row">
+              <dt class="result-details__label">Score de Risco</dt>
+              <dd class="result-details__value" id="verify-risk-score"></dd>
+            </div>
+          </dl>
+
+          <div class="result-card__actions">
+            <a
+              class="btn btn--primary btn--block"
+              id="verify-open-link"
+              data-show-on="safe"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Abrir link
+            </a>
+            <button class="btn btn--secondary btn--block" id="verify-again" type="button" data-show-on="safe">
+              Verificar outro
+            </button>
+            <a class="btn btn--primary btn--block" href="/index.html" data-show-on="unsafe">
+              Voltar com segurança
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <omrx-footer></omrx-footer>
+  </body>
+</html>

@@ -1,0 +1,385 @@
+/* ==========================================================================
+   Pagina: Verificar um link
+   Figma: Verificando Link / Link Confiavel / Link Suspeito / "Verificar Outro"
+   - Desktop (> 768px): Figma 1440px
+   - Mobile (<= 768px): Figma 390px
+   ========================================================================== */
+
+.verify {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2xl);
+  padding: var(--space-4xl) var(--page-gutter) var(--space-5xl);
+}
+
+/* --------------------------------------------------------------------------
+   Hero
+   -------------------------------------------------------------------------- */
+.verify__hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  max-width: 900px;
+  text-align: center;
+}
+
+.verify__title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-display);
+  color: var(--color-text);
+}
+
+.verify__subtitle {
+  max-width: 640px;
+  font-size: var(--font-size-xl);
+  line-height: var(--line-height-lead);
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   Barra de URL
+   -------------------------------------------------------------------------- */
+.url-check {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  width: 100%;
+  max-width: 640px;
+}
+
+.url-check__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-xs) var(--space-xs) var(--space-xl);
+  background-color: var(--color-surface);
+  border: var(--border-width-md) solid var(--color-sky);
+  border-radius: var(--radius-input);
+  transition: border-color 0.15s ease;
+}
+
+.url-check__bar:has(.url-check__input:focus-visible) {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 3px;
+}
+
+.url-check__bar:has(.url-check__input[aria-invalid="true"]) {
+  border-color: var(--color-error);
+}
+
+.url-check__input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-base);
+  color: var(--color-text);
+}
+
+.url-check__input::placeholder {
+  color: var(--color-sky-55);
+  opacity: 1;
+}
+
+.url-check__button {
+  flex: none;
+}
+
+/* --------------------------------------------------------------------------
+   Card de resultado
+   -------------------------------------------------------------------------- */
+.result-card {
+  width: 100%;
+  max-width: 680px;
+  padding: var(--space-card-y) var(--space-card-x);
+  background-color: var(--color-surface);
+  border: var(--status-checking-card-border-width) solid var(--status-checking-card-border);
+  border-radius: var(--radius-card);
+}
+
+.result-card[data-state="safe"] {
+  border: var(--status-trusted-card-border-width) solid var(--status-trusted-card-border);
+}
+
+.result-card[data-state="unsafe"] {
+  border: var(--status-suspicious-card-border-width) solid var(--status-suspicious-card-border);
+}
+
+.result-card__view {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-card-gap);
+}
+
+/* Mostra so a visao do estado atual */
+.result-card[data-state="checking"] [data-view="result"],
+.result-card:not([data-state="checking"]) [data-view="checking"] {
+  display: none;
+}
+
+.result-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.result-card__url {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+  overflow-wrap: anywhere;
+}
+
+.result-card__title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-4xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--line-height-title);
+  color: var(--color-text);
+}
+
+.result-card__title--with-icon {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.result-card__icon {
+  flex-shrink: 0;
+  display: none;
+}
+
+.result-card[data-state="safe"] .result-card__icon--safe {
+  display: block;
+  color: var(--status-trusted);
+}
+
+.result-card[data-state="unsafe"] .result-card__icon--unsafe {
+  display: block;
+  color: var(--status-suspicious);
+}
+
+.result-card__text {
+  font-size: var(--font-size-lg);
+  line-height: var(--line-height-body);
+  color: var(--color-text-secondary);
+}
+
+/* Botoes de acao: so os do estado atual */
+.result-card__actions {
+  display: flex;
+  gap: var(--space-sm);
+  width: 100%;
+  padding-top: var(--space-2xs);
+}
+
+.result-card[data-state="safe"] [data-show-on="unsafe"],
+.result-card[data-state="unsafe"] [data-show-on="safe"] {
+  display: none;
+}
+
+/* --------------------------------------------------------------------------
+   Detalhes (dominio / reputacao)
+   -------------------------------------------------------------------------- */
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-card-gap);
+  width: 100%;
+  padding-top: var(--space-card-gap);
+  border-top: var(--border-width-thin) solid var(--color-divider);
+}
+
+.result-details__row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+.result-details__label {
+  flex-shrink: 0;
+  font-size: var(--font-size-base);
+  color: var(--color-text-muted);
+}
+
+.result-details__value {
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-bold);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.result-card[data-state="safe"] .result-details__value {
+  color: var(--status-trusted);
+}
+
+.result-card[data-state="unsafe"] .result-details__value {
+  color: var(--status-suspicious);
+}
+
+/* --------------------------------------------------------------------------
+   Verificando: barra de progresso e etapas
+   -------------------------------------------------------------------------- */
+.result-progress {
+  width: 100%;
+  max-width: 400px;
+  height: 6px;
+  overflow: hidden;
+  background-color: var(--status-checking-progress-track);
+  border-radius: var(--radius-xs);
+}
+
+.result-progress__fill {
+  display: block;
+  width: var(--progress, 0%);
+  height: 100%;
+  background-color: var(--status-checking-progress-fill);
+  border-radius: var(--radius-xs);
+  transition: width 0.5s ease-out;
+}
+
+.result-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  list-style: none;
+  font-family: var(--font-mono);
+  font-size: var(--font-size-md);
+  color: var(--status-checking);
+}
+
+.result-steps__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: opacity 0.2s ease;
+}
+
+/* Bolinha + marcador: "✓" concluida, "…" em andamento, nada se pendente */
+.result-steps__item::before {
+  content: "";
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-circle);
+  background-color: currentColor;
+}
+
+.result-steps__mark {
+  display: inline-block;
+  width: 1ch;
+}
+
+.result-steps__item[data-step-state="done"] .result-steps__mark::before {
+  content: "✓";
+}
+
+.result-steps__item[data-step-state="active"] .result-steps__mark::before {
+  content: "…";
+}
+
+.result-steps__item[data-step-state="pending"] {
+  opacity: 0.45;
+}
+
+/* ==========================================================================
+   Mobile
+   ========================================================================== */
+@media (max-width: 768px) {
+  .verify {
+    align-items: stretch;
+    gap: var(--space-xl);
+    padding: 40px var(--page-gutter) var(--space-3xl);
+  }
+
+  .verify__hero {
+    align-items: flex-start;
+    gap: var(--space-sm);
+    text-align: left;
+  }
+
+  .verify__title {
+    font-size: var(--font-size-4xl);
+    line-height: 36px;
+  }
+
+  .verify__subtitle {
+    font-size: var(--font-size-lg);
+    line-height: 24px;
+  }
+
+  .url-check {
+    max-width: none;
+  }
+
+  .url-check__bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 10px;
+  }
+
+  .url-check__input {
+    padding: 14px var(--space-sm);
+  }
+
+  .url-check__button {
+    width: 100%;
+  }
+
+  .result-card {
+    max-width: none;
+    padding: var(--space-lg);
+  }
+
+  .result-card__view {
+    gap: 14px;
+  }
+
+  .result-card__url {
+    font-size: var(--font-size-base);
+  }
+
+  .result-card__title {
+    font-size: var(--font-size-2xl);
+    line-height: 28px;
+  }
+
+  .result-card__icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .result-card__text {
+    line-height: 24px;
+  }
+
+  .result-card__actions {
+    flex-direction: column;
+  }
+
+  .result-details {
+    gap: 14px;
+    padding-top: 14px;
+  }
+
+  .result-details__label {
+    font-size: var(--font-size-md);
+  }
+
+  .result-details__value {
+    font-size: var(--font-size-sm);
+  }
+}

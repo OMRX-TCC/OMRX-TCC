@@ -20,6 +20,19 @@ export const LINK_CHECK_MESSAGES = {
   unexpectedError: "Não foi possível verificar o link. Tente novamente.",
 };
 
+export const VERIFY_RESULT_MESSAGES = {
+  safe: {
+    headline: "Este link é seguro",
+    description:
+      "Não encontramos nada de perigoso neste site. Mesmo assim, tome cuidado antes de informar senhas, dados do cartão ou documentos pessoais.",
+  },
+  unsafe: {
+    headline: "Este link apresenta sinais de risco",
+    description:
+      "Encontramos sinais de que este site pode ser um golpe. Não abra o link e não informe senhas, dados do cartão ou documentos pessoais.",
+  },
+};
+
 export const RESEND_EMAIL_MESSAGES = {
   resending: "Reenviando...",
   resent: "Enviamos um novo link para o seu e-mail.",
