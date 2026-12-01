@@ -11,48 +11,7 @@
     <title>OMRX - Selo de Status</title>
     <link rel="icon" type="image/png" href="../../assets/images/logo-omrx.png" />
     <link rel="stylesheet" href="/styles/main.css" />
-    <style>
-      .showcase {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xl);
-        max-width: 720px;
-        margin: 0 auto;
-        padding: var(--space-3xl) var(--page-gutter);
-      }
-
-      .showcase h1 {
-        font-family: var(--font-display);
-        font-size: var(--font-size-4xl);
-        font-weight: var(--font-weight-bold);
-      }
-
-      .showcase h2 {
-        margin-bottom: var(--space-sm);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-md);
-        color: var(--color-text-muted);
-      }
-
-      .showcase__row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-md);
-      }
-
-      .showcase__card {
-        display: flex;
-        align-items: center;
-        gap: 14px;
-        padding: var(--space-card-y) var(--space-card-x);
-        background-color: var(--color-surface);
-        border: var(--border-width-md) solid var(--color-border);
-        border-radius: var(--radius-card);
-        font-family: var(--font-mono);
-        font-weight: var(--font-weight-medium);
-      }
-    </style>
+    <link rel="stylesheet" href="/styles/showcase.css" />
   </head>
   <body>
     <main class="showcase">
@@ -60,7 +19,7 @@
 
       <section>
         <h2>.badge--safe / .badge--unsafe / .badge--checking</h2>
-        <div class="showcase__row">
+        <div class="showcase__row showcase__row--loose">
           <span class="badge badge--safe">
             <span class="badge__dot" aria-hidden="true"></span>Confiável
           </span>
@@ -75,20 +34,20 @@
 
       <section>
         <h2>Dentro do card de resultado</h2>
-        <div class="showcase__row">
-          <div class="showcase__card">
+        <div class="showcase__row showcase__row--loose">
+          <div class="showcase__card showcase__card--inline">
             <span class="badge badge--safe">
               <span class="badge__dot" aria-hidden="true"></span>Confiável
             </span>
             https://loja-oficial-exemplo.com.br
           </div>
-          <div class="showcase__card">
+          <div class="showcase__card showcase__card--inline">
             <span class="badge badge--unsafe">
               <span class="badge__dot" aria-hidden="true"></span>Suspeito
             </span>
             https://promo-frete-gratis-hoje.info/resgate
           </div>
-          <div class="showcase__card">
+          <div class="showcase__card showcase__card--inline">
             <span class="badge badge--checking" role="status">
               <span class="badge__dot" aria-hidden="true"></span>Verificando
             </span>

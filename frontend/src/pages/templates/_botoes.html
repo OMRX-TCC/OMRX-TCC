@@ -11,47 +11,7 @@
     <title>OMRX - Botões</title>
     <link rel="icon" type="image/png" href="../../assets/images/logo-omrx.png" />
     <link rel="stylesheet" href="/styles/main.css" />
-    <style>
-      .showcase {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-2xl);
-        max-width: 720px;
-        margin: 0 auto;
-        padding: var(--space-3xl) var(--page-gutter);
-      }
-
-      .showcase h1 {
-        font-family: var(--font-display);
-        font-size: var(--font-size-4xl);
-        font-weight: var(--font-weight-bold);
-      }
-
-      .showcase h2 {
-        margin-bottom: var(--space-sm);
-        font-family: var(--font-mono);
-        font-size: var(--font-size-md);
-        color: var(--color-text-muted);
-      }
-
-      .showcase__row {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: var(--space-sm);
-      }
-
-      .showcase__card {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-sm);
-        max-width: 360px;
-        padding: var(--space-xl);
-        background-color: var(--color-surface);
-        border: var(--border-width-md) solid var(--color-border);
-        border-radius: var(--radius-card);
-      }
-    </style>
+    <link rel="stylesheet" href="/styles/showcase.css" />
   </head>
   <body>
     <main class="showcase">
@@ -90,7 +50,7 @@
 
       <section>
         <h2>.btn--block (dentro de card / formulário)</h2>
-        <div class="showcase__card">
+        <div class="showcase__card showcase__card--stack">
           <button class="btn btn--primary btn--block" type="submit">Entrar</button>
           <button class="btn btn--secondary btn--block" type="button">Criar conta</button>
           <button class="btn btn--ghost btn--block" type="button">Esqueci minha senha</button>
