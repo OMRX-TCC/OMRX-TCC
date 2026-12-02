@@ -33,6 +33,12 @@ export const VERIFY_RESULT_MESSAGES = {
   },
 };
 
+export const CERTIFICATE_STATUS_MESSAGES = {
+  valid: "Válido",
+  invalid: "Inválido",
+  notFound: "Não encontrado",
+};
+
 export const RESEND_EMAIL_MESSAGES = {
   resending: "Reenviando...",
   resent: "Enviamos um novo link para o seu e-mail.",

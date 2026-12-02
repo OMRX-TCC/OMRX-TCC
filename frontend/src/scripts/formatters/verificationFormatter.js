@@ -1,3 +1,5 @@
+import { CERTIFICATE_STATUS_MESSAGES } from "../messages.js";
+
 const UNKNOWN = "Desconhecida";
 
 const LOW_RISK_LIMIT = 30;
@@ -21,14 +23,12 @@ export function formatDomain(result, url) {
 }
 
 export function formatCertificate(tls) {
-  if (!tls?.issuer) return "Não encontrado";
-
-  const { validDays, ageDays } = tls;
-  if (typeof validDays === "number" && typeof ageDays === "number" && ageDays > validDays) {
-    return "Expirado";
+  const { validDays, ageDays } = tls ?? {};
+  if (typeof validDays !== "number" || typeof ageDays !== "number") {
+    return CERTIFICATE_STATUS_MESSAGES.notFound;
   }
 
-  return "Válido";
+  return ageDays > validDays ? CERTIFICATE_STATUS_MESSAGES.invalid : CERTIFICATE_STATUS_MESSAGES.valid;
 }
 
 export function formatDomainAge(ageDays) {
