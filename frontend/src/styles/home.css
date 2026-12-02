@@ -413,33 +413,14 @@
 }
 
 .tutorial__video {
-  display: flex;
+  display: block;
   flex: none;
-  align-items: center;
-  justify-content: center;
   width: 360px;
   max-width: 100%;
-  aspect-ratio: 9 / 16;
+  aspect-ratio: 1848 / 3840;
+  object-fit: cover;
   background-color: var(--color-navy);
-  border: 1.5px dashed var(--color-orange);
   border-radius: 24px;
-}
-
-.tutorial__play {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 80px;
-  height: 80px;
-  background-color: var(--color-orange);
-  border-radius: 50%;
-  color: var(--color-navy-dark);
-}
-
-.tutorial__play svg {
-  width: 22px;
-  height: 27px;
-  transform: translateX(3px);
 }
 
 /* --------------------------------------------------------------------------
@@ -833,16 +814,6 @@
   .tutorial__video {
     align-self: center;
     width: 315px;
-  }
-
-  .tutorial__play {
-    width: 72px;
-    height: 72px;
-  }
-
-  .tutorial__play svg {
-    width: 20px;
-    height: 24px;
   }
 
   .how-it-works {
